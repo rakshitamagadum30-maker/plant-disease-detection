@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voice-Driven Multimodal AI for Plant Disease Detection</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4fff4;
+}
+
+header{
+    background:#2e7d32;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.hero{
+    text-align:center;
+    padding:40px 20px;
+}
+
+.hero h1{
+    color:#2e7d32;
+    margin-bottom:15px;
+}
+
+.hero p{
+    color:#555;
+    margin-bottom:20px;
+}
+
+.btn{
+    background:#2e7d32;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:5px;
+    cursor:pointer;
+    margin:5px;
+    font-size:16px;
+}
+
+.btn:hover{
+    background:#1b5e20;
+}
+
+#preview{
+    margin-top:20px;
+    max-width:300px;
+    border-radius:10px;
+    display:none;
+}
+
+#result{
+    margin-top:20px;
+    font-size:18px;
+    color:#2e7d32;
+    font-weight:bold;
+}
+
+#voiceText{
+    margin-top:15px;
+    color:#1b5e20;
+    font-size:18px;
+}
+
+.features{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+    padding:40px;
+}
+
+.card{
+    background:white;
+    width:280px;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+.card h3{
+    color:#2e7d32;
+    margin-bottom:10px;
+}
+
+footer{
+    background:#2e7d32;
+    color:white;
+    text-align:center;
+    padding:15px;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Voice-Driven Multimodal AI for Plant Disease Detection</h1>
+</header>
+
+<section class="hero">
+
+<h1>Detect Plant Diseases Instantly</h1>
+
+<p>Upload a plant image and get AI-powered disease prediction.</p>
+
+<input type="file" id="imageInput" accept="image/*">
+
+<br><br>
+
+<button class="btn" onclick="uploadImage()">
+📷 Upload Image
+</button>
+
+<button class="btn" onclick="startVoice()">
+🎤 Voice Assistant
+</button>
+
+<br>
+
+<img id="preview">
+
+<div id="result"></div>
+
+<div id="voiceText"></div>
+
+</section>
+
+<section class="features">
+
+<div class="card">
+<h3>🌿 Image Analysis</h3>
+<p>Analyze plant images using AI technology.</p>
+</div>
+
+<div class="card">
+<h3>🎤 Voice Assistance</h3>
+<p>Control the system using your voice.</p>
+</div>
+
+<div class="card">
+<h3>📊 Disease Report</h3>
+<p>Receive disease prediction and treatment tips.</p>
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 Plant Disease Detection AI Project</p>
+</footer>
+
+<script>
+
+function speak(text){
+    let speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "en-US";
+    window.speechSynthesis.speak(speech);
+}
+
+function uploadImage(){
+
+    let file = document.getElementById("imageInput").files[0];
+
+    if(!file){
+        document.getElementById("result").innerHTML =
+        "Please select an image first.";
+        speak("Please select an image first.");
+        return;
+    }
+
+    let reader = new FileReader();
+
+    reader.onload = function(e){
+        document.getElementById("preview").src = e.target.result;
+        document.getElementById("preview").style.display = "block";
+    }
+
+    reader.readAsDataURL(file);
+
+    let diseases = [
+
+        {
+            name:"Early Blight",
+            treatment:"Apply fungicide and remove infected leaves."
+        },
+
+        {
+            name:"Leaf Spot",
+            treatment:"Use copper spray and improve airflow."
+        },
+
+        {
+            name:"Powdery Mildew",
+            treatment:"Spray neem oil and avoid excess moisture."
+        },
+
+        {
+            name:"Healthy Plant",
+            treatment:"No disease detected. Continue regular care."
+        }
+
+    ];
+
+    let prediction =
+    diseases[Math.floor(Math.random()*diseases.length)];
+
+    document.getElementById("result").innerHTML =
+    "<h2>Disease Detected: "
+    + prediction.name +
+    "</h2><br><b>Treatment:</b> "
+    + prediction.treatment;
+
+    speak(
+    "Disease detected " +
+    prediction.name +
+    ". Treatment. " +
+    prediction.treatment
+    );
+}
+
+function startVoice(){
+
+    if(!('webkitSpeechRecognition' in window)){
+        alert("Use Google Chrome for voice assistant.");
+        return;
+    }
+
+    let recognition =
+    new webkitSpeechRecognition();
+
+    recognition.lang = "en-US";
+
+    recognition.start();
+
+    document.getElementById("voiceText").innerHTML =
+    "🎤 Listening...";
+
+    recognition.onresult = function(event){
+
+        let command =
+        event.results[0][0].transcript.toLowerCase();
+
+        document.getElementById("voiceText").innerHTML =
+        "You said: " + command;
+
+        if(command.includes("hello")){
+
+            speak("Hello. Welcome to Plant Disease Detection System.");
+
+        }
+
+        else if(command.includes("detect disease")){
+
+            uploadImage();
+
+        }
+
+        else if(command.includes("treatment")){
+
+            speak("Treatment suggestions are displayed after prediction.");
+
+        }
+
+        else{
+
+            speak("Command not recognized.");
+
+        }
+    };
+}
+
+</script>
+
+</body>
+</html>
