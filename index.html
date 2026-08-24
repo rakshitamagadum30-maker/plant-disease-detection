@@ -1,289 +1,426 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Voice-Driven Multimodal AI for Plant Disease Detection</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, sans-serif;
-}
+    <title>Plant Disease Detection | AIML Project</title>
 
-body{
-    background:#f4fff4;
-}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            font-family: Arial, sans-serif;
+        }
 
-header{
-    background:#2e7d32;
-    color:white;
-    text-align:center;
-    padding:20px;
-}
+        body {
+            background: #f4fff4;
+            color: #333;
+        }
 
-.hero{
-    text-align:center;
-    padding:40px 20px;
-}
+        /* Navigation */
+        nav {
+            background: #1b5e20;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
 
-.hero h1{
-    color:#2e7d32;
-    margin-bottom:15px;
-}
+        nav h2 {
+            color: white;
+        }
 
-.hero p{
-    color:#555;
-    margin-bottom:20px;
-}
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
 
-.btn{
-    background:#2e7d32;
-    color:white;
-    border:none;
-    padding:12px 25px;
-    border-radius:5px;
-    cursor:pointer;
-    margin:5px;
-    font-size:16px;
-}
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+        }
 
-.btn:hover{
-    background:#1b5e20;
-}
+        nav ul li a:hover {
+            color: #b9f6ca;
+        }
 
-#preview{
-    margin-top:20px;
-    max-width:300px;
-    border-radius:10px;
-    display:none;
-}
+        /* Common section */
+        section {
+            padding: 70px 10%;
+            text-align: center;
+        }
 
-#result{
-    margin-top:20px;
-    font-size:18px;
-    color:#2e7d32;
-    font-weight:bold;
-}
+        /* Home */
+        #home {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
 
-#voiceText{
-    margin-top:15px;
-    color:#1b5e20;
-    font-size:18px;
-}
+        #home h1 {
+            font-size: 45px;
+            color: #2e7d32;
+            margin-bottom: 20px;
+        }
 
-.features{
-    display:flex;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:20px;
-    padding:40px;
-}
+        #home p {
+            font-size: 20px;
+            max-width: 700px;
+            margin-bottom: 25px;
+        }
 
-.card{
-    background:white;
-    width:280px;
-    padding:20px;
-    border-radius:10px;
-    box-shadow:0 0 10px rgba(0,0,0,0.1);
-    text-align:center;
-}
+        .btn {
+            background: #2e7d32;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-block;
+            margin: 5px;
+        }
 
-.card h3{
-    color:#2e7d32;
-    margin-bottom:10px;
-}
+        .btn:hover {
+            background: #1b5e20;
+        }
 
-footer{
-    background:#2e7d32;
-    color:white;
-    text-align:center;
-    padding:15px;
-    margin-top:20px;
-}
-</style>
+        /* Headings */
+        section h2 {
+            color: #2e7d32;
+            margin-bottom: 25px;
+            font-size: 32px;
+        }
+
+        section p {
+            line-height: 1.7;
+        }
+
+        /* Cards */
+        .cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            width: 260px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: #2e7d32;
+            margin-bottom: 12px;
+        }
+
+        /* Workflow */
+        .workflow {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .step {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            width: 180px;
+        }
+
+        .step span {
+            font-size: 30px;
+        }
+
+        /* Technologies */
+        .tech {
+            display: inline-block;
+            background: #2e7d32;
+            color: white;
+            padding: 10px 18px;
+            margin: 8px;
+            border-radius: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: #1b5e20;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media(max-width: 768px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            #home h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<header>
-<h1>Voice-Driven Multimodal AI for Plant Disease Detection</h1>
-</header>
+<!-- Navigation -->
 
-<section class="hero">
+<nav>
 
-<h1>Detect Plant Diseases Instantly</h1>
+    <h2>🌿 Plant Disease AI</h2>
 
-<p>Upload a plant image and get AI-powered disease prediction.</p>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#technology">Technology</a></li>
+        <li><a href="#detection">Detection</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#github">GitHub</a></li>
+        <li><a href="#contact">About Me</a></li>
+    </ul>
 
-<input type="file" id="imageInput" accept="image/*">
+</nav>
 
-<br><br>
 
-<button class="btn" onclick="uploadImage()">
-📷 Upload Image
-</button>
+<!-- HOME -->
 
-<button class="btn" onclick="startVoice()">
-🎤 Voice Assistant
-</button>
+<section id="home">
 
-<br>
+    <h1>Voice-Driven Multimodal AI for Plant Disease Detection</h1>
 
-<img id="preview">
+    <p>
+        An AI-powered system that analyzes plant images
+        and helps identify possible plant diseases.
+    </p>
 
-<div id="result"></div>
+    <a href="#detection" class="btn">Try Detection</a>
 
-<div id="voiceText"></div>
+    <a href="#github" class="btn">View GitHub</a>
+
+</section>
+
+
+<!-- ABOUT PROJECT -->
+
+<section id="about">
+
+    <h2>🌱 About Project</h2>
+
+    <p>
+        Plant Disease Detection is an Artificial Intelligence
+        and Machine Learning project designed to identify plant
+        diseases from images using image processing and deep
+        learning techniques.
+    </p>
 
 </section>
 
-<section class="features">
 
-<div class="card">
-<h3>🌿 Image Analysis</h3>
-<p>Analyze plant images using AI technology.</p>
-</div>
+<!-- HOW IT WORKS -->
 
-<div class="card">
-<h3>🎤 Voice Assistance</h3>
-<p>Control the system using your voice.</p>
-</div>
+<section id="how">
 
-<div class="card">
-<h3>📊 Disease Report</h3>
-<p>Receive disease prediction and treatment tips.</p>
-</div>
+    <h2>🔬 How It Works</h2>
+
+    <div class="workflow">
+
+        <div class="step">
+            <span>📷</span>
+            <h3>Upload Image</h3>
+            <p>Select a plant image.</p>
+        </div>
+
+        <div class="step">
+            <span>🖼️</span>
+            <h3>Preprocessing</h3>
+            <p>Image is prepared for analysis.</p>
+        </div>
+
+        <div class="step">
+            <span>🤖</span>
+            <h3>AI Model</h3>
+            <p>Deep learning analyzes the image.</p>
+        </div>
+
+        <div class="step">
+            <span>📊</span>
+            <h3>Prediction</h3>
+            <p>Disease classification is generated.</p>
+        </div>
+
+    </div>
 
 </section>
+
+
+<!-- FEATURES -->
+
+<section id="features">
+
+    <h2>✨ Features</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🌿 Image Analysis</h3>
+            <p>Analyze plant images using AI techniques.</p>
+        </div>
+
+        <div class="card">
+            <h3>🤖 Deep Learning</h3>
+            <p>Use deep learning for disease classification.</p>
+        </div>
+
+        <div class="card">
+            <h3>🎤 Voice Assistance</h3>
+            <p>Provide voice-based interaction.</p>
+        </div>
+
+        <div class="card">
+            <h3>📋 Disease Report</h3>
+            <p>Provide disease information and recommendations.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TECHNOLOGIES -->
+
+<section id="technology">
+
+    <h2>🛠️ Technologies Used</h2>
+
+    <span class="tech">Python</span>
+    <span class="tech">TensorFlow</span>
+    <span class="tech">Keras</span>
+    <span class="tech">OpenCV</span>
+    <span class="tech">CNN</span>
+    <span class="tech">NumPy</span>
+    <span class="tech">HTML</span>
+    <span class="tech">CSS</span>
+    <span class="tech">JavaScript</span>
+
+</section>
+
+
+<!-- DISEASE DETECTION -->
+
+<section id="detection">
+
+    <h2>🔍 Disease Detection</h2>
+
+    <p>
+        Upload a plant image to test the detection interface.
+    </p>
+
+    <br>
+
+    <input type="file" accept="image/*">
+
+    <br><br>
+
+    <button class="btn">
+        Analyze Image
+    </button>
+
+</section>
+
+
+<!-- RESULTS -->
+
+<section id="results">
+
+    <h2>📊 Results</h2>
+
+    <p>
+        The system analyzes the uploaded plant image and
+        provides a predicted disease along with relevant
+        information.
+    </p>
+
+</section>
+
+
+<!-- GITHUB -->
+
+<section id="github">
+
+    <h2>💻 GitHub</h2>
+
+    <p>
+        View the complete source code and project files.
+    </p>
+
+    <br>
+
+    <a
+        href="https://github.com/rakshitamagadum30-maker/plant-disease-detection"
+        target="_blank"
+        class="btn">
+        View GitHub Repository
+    </a>
+
+</section>
+
+
+<!-- ABOUT ME -->
+
+<section id="contact">
+
+    <h2>👩‍💻 About Me</h2>
+
+    <p>
+        Hi! I'm Rakshita Neminath Magadum,
+        an Artificial Intelligence and Machine Learning student
+        interested in AI, Machine Learning and Deep Learning.
+    </p>
+
+    <br>
+
+    <a
+        href="https://github.com/rakshitamagadum30-maker"
+        target="_blank"
+        class="btn">
+        My GitHub
+    </a>
+
+</section>
+
 
 <footer>
-<p>© 2026 Plant Disease Detection AI Project</p>
+
+    <p>
+        © 2026 Plant Disease Detection AI Project
+    </p>
+
 </footer>
 
-<script>
-
-function speak(text){
-    let speech = new SpeechSynthesisUtterance(text);
-    speech.lang = "en-US";
-    window.speechSynthesis.speak(speech);
-}
-
-function uploadImage(){
-
-    let file = document.getElementById("imageInput").files[0];
-
-    if(!file){
-        document.getElementById("result").innerHTML =
-        "Please select an image first.";
-        speak("Please select an image first.");
-        return;
-    }
-
-    let reader = new FileReader();
-
-    reader.onload = function(e){
-        document.getElementById("preview").src = e.target.result;
-        document.getElementById("preview").style.display = "block";
-    }
-
-    reader.readAsDataURL(file);
-
-    let diseases = [
-
-        {
-            name:"Early Blight",
-            treatment:"Apply fungicide and remove infected leaves."
-        },
-
-        {
-            name:"Leaf Spot",
-            treatment:"Use copper spray and improve airflow."
-        },
-
-        {
-            name:"Powdery Mildew",
-            treatment:"Spray neem oil and avoid excess moisture."
-        },
-
-        {
-            name:"Healthy Plant",
-            treatment:"No disease detected. Continue regular care."
-        }
-
-    ];
-
-    let prediction =
-    diseases[Math.floor(Math.random()*diseases.length)];
-
-    document.getElementById("result").innerHTML =
-    "<h2>Disease Detected: "
-    + prediction.name +
-    "</h2><br><b>Treatment:</b> "
-    + prediction.treatment;
-
-    speak(
-    "Disease detected " +
-    prediction.name +
-    ". Treatment. " +
-    prediction.treatment
-    );
-}
-
-function startVoice(){
-
-    if(!('webkitSpeechRecognition' in window)){
-        alert("Use Google Chrome for voice assistant.");
-        return;
-    }
-
-    let recognition =
-    new webkitSpeechRecognition();
-
-    recognition.lang = "en-US";
-
-    recognition.start();
-
-    document.getElementById("voiceText").innerHTML =
-    "🎤 Listening...";
-
-    recognition.onresult = function(event){
-
-        let command =
-        event.results[0][0].transcript.toLowerCase();
-
-        document.getElementById("voiceText").innerHTML =
-        "You said: " + command;
-
-        if(command.includes("hello")){
-
-            speak("Hello. Welcome to Plant Disease Detection System.");
-
-        }
-
-        else if(command.includes("detect disease")){
-
-            uploadImage();
-
-        }
-
-        else if(command.includes("treatment")){
-
-            speak("Treatment suggestions are displayed after prediction.");
-
-        }
-
-        else{
-
-            speak("Command not recognized.");
-
-        }
-    };
-}
-
-</script>
-
+</body>
+</html>
 </body>
 </html>
